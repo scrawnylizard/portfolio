@@ -988,6 +988,148 @@
       transform: translateY(.35rem);
     }
   }
+
+  .song-list {
+    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    margin-block-start: var(--space-lg);
+    display: grid;
+  }
+
+  .song-list__item {
+    block-size: 100%;
+    color: var(--color-text);
+    text-decoration: none;
+    display: block;
+  }
+
+  .song-list__item .tile__title, .song-list__item .tile__body {
+    display: block;
+  }
+
+  .chart__back {
+    font-size: var(--font-size-sm);
+    margin-block-end: var(--space-sm);
+  }
+
+  .chart__title {
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-xxl);
+    line-height: var(--line-height-sm);
+    letter-spacing: var(--letter-spacing-sm);
+    text-wrap: balance;
+    color: light-dark(#000, var(--color-text));
+  }
+
+  .chart .chart__artist {
+    font-size: var(--font-size-lg);
+    opacity: .8;
+    margin-block-start: var(--space-xs);
+  }
+
+  .chart__meta {
+    gap: var(--space-xs) var(--space-md);
+    font-size: var(--font-size-sm);
+    flex-wrap: wrap;
+    margin-block-start: var(--space-sm);
+    display: flex;
+
+    & > div {
+      gap: var(--space-xxs);
+      display: flex;
+    }
+
+    & dt {
+      font-weight: var(--font-weight-xl);
+      letter-spacing: var(--letter-spacing-lg);
+      text-transform: uppercase;
+      opacity: .65;
+    }
+
+    & dd {
+      margin: 0;
+    }
+  }
+
+  .chart__body {
+    border-block-start: var(--border-width-sm) solid var(--color-border);
+    font-family: var(--font-family-code);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-md);
+    margin-block-start: var(--space-lg);
+    padding-block-start: var(--space-md);
+    overflow-x: auto;
+  }
+
+  .chart__line {
+    white-space: pre;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    display: flex;
+  }
+
+  .chart__pair {
+    flex-direction: column;
+    display: inline-flex;
+  }
+
+  .chart__chord {
+    min-block-size: 1lh;
+    font-weight: var(--font-weight-xl);
+    color: var(--color-accent);
+    padding-inline-end: .5ch;
+  }
+
+  .chart__line--chords .chart__lyric {
+    display: none;
+  }
+
+  .chart__gap {
+    block-size: 1lh;
+  }
+
+  .chart .chart__label {
+    margin-block: var(--space-sm) var(--space-xxs);
+    font-family: var(--font-family-main);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-xl);
+    letter-spacing: var(--letter-spacing-lg);
+    text-transform: uppercase;
+    opacity: .65;
+  }
+
+  .chart__block {
+    margin-block: var(--space-sm);
+  }
+
+  .chart__block--chorus {
+    border-inline-start: var(--border-width-lg) solid var(--color-accent);
+    padding-inline-start: var(--space-sm);
+  }
+
+  .chart .chart__tab {
+    font-family: var(--font-family-code);
+    line-height: var(--line-height-sm);
+    margin-block-start: 0;
+  }
+
+  @media print {
+    body:has(.chart) {
+      padding-block-start: 0;
+
+      & .site-header, & .drawer, & .drawer-backdrop, & .site-footer, & .chart__back {
+        display: none;
+      }
+    }
+
+    .chart, .chart__chord, .chart__title {
+      color: #000;
+    }
+
+    .chart__block, .chart__tab {
+      break-inside: avoid;
+    }
+  }
 }
 
 @layer utilities {
