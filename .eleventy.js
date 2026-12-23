@@ -2,6 +2,8 @@ const pluginRss = require("@11ty/eleventy-plugin-rss");
 const { bundle } = require("lightningcss");
 const esbuild = require("esbuild");
 const path = require("path");
+const fs = require("fs");
+const chordpro = require("./_lib/chordpro.js");
 
 module.exports = function(eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
@@ -10,6 +12,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.ignores.add("_sass");
   eleventyConfig.ignores.add("CLAUDE.md");
   eleventyConfig.ignores.add("README.md");
+  eleventyConfig.ignores.add("_lib");
 
   // Lightning CSS: process .css entry files only (not partials or @ files)
   eleventyConfig.addTemplateFormats("css");
@@ -58,6 +61,36 @@ module.exports = function(eleventyConfig) {
       };
     },
   });
+
+  // Chord charts: ChordPro files in music/songs/ become /music/<file-name>/
+  // pages. Title, artist, key, capo etc. come from the file's {directives};
+  // YAML front matter, if a file has any, takes precedence.
+  eleventyConfig.addTemplateFormats(["cho", "chopro", "chordpro"]);
+  for (const ext of ["cho", "chopro", "chordpro"]) {
+    eleventyConfig.addExtension(ext, {
+      outputFileExtension: "html",
+      compileOptions: { permalink: "raw" },
+      getData: async (inputPath) => {
+        const text = await fs.promises.readFile(inputPath, "utf8");
+        const meta = chordpro.readMeta(text);
+        const slug = path.basename(inputPath, path.extname(inputPath));
+        return {
+          ...meta,
+          title: meta.title || slug.replace(/[-_]+/g, " "),
+          permalink: `/music/${slug}/`,
+        };
+      },
+      compile: (inputContent) => () => chordpro.render(inputContent),
+    });
+  }
+
+  eleventyConfig.addCollection("songs", (api) =>
+    api
+      .getFilteredByGlob("music/songs/**/*.{cho,chopro,chordpro}")
+      .sort((a, b) =>
+        String(a.data.title).localeCompare(String(b.data.title), "en", { sensitivity: "base" })
+      )
+  );
 
   // Static assets
   eleventyConfig.addPassthroughCopy("assets/img");
