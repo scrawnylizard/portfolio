@@ -1,0 +1,157 @@
+/* ----------------------------------------------------------------------------
+chart: /music song list and chord chart pages
+---------------------------------------------------------------------------- */
+
+/* song list reuses the homepage tile grid; each tile is a link */
+.song-list {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin-block-start: var(--space-lg);
+}
+
+.song-list__item {
+  display: block;
+  block-size: 100%;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.song-list__item .tile__title,
+.song-list__item .tile__body {
+  display: block;
+}
+
+/* chart page header */
+.chart__back {
+  font-size: var(--font-size-sm);
+  margin-block-end: var(--space-sm);
+}
+
+.chart__title {
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-xxl);
+  line-height: var(--line-height-sm);
+  letter-spacing: var(--letter-spacing-sm);
+  text-wrap: balance;
+  color: light-dark(#000, var(--color-text));
+}
+
+.chart .chart__artist {
+  margin-block-start: var(--space-xs);
+  font-size: var(--font-size-lg);
+  opacity: 0.8;
+}
+
+.chart__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  margin-block-start: var(--space-sm);
+  font-size: var(--font-size-sm);
+
+  & > div {
+    display: flex;
+    gap: var(--space-xxs);
+  }
+
+  dt {
+    font-weight: var(--font-weight-xl);
+    letter-spacing: var(--letter-spacing-lg);
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+
+  dd { margin: 0; }
+}
+
+/* chart body: monospace so plain "chords over lyrics" text lines up */
+.chart__body {
+  margin-block-start: var(--space-lg);
+  padding-block-start: var(--space-md);
+  border-block-start: var(--border-width-sm) solid var(--color-border);
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-md);
+  overflow-x: auto;
+}
+
+/* each lyric line wraps between chord/lyric pairs, never inside one */
+.chart__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  white-space: pre;
+}
+
+.chart__pair {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.chart__chord {
+  min-block-size: 1lh;
+  padding-inline-end: 0.5ch;
+  font-weight: var(--font-weight-xl);
+  color: var(--color-accent);
+}
+
+/* chord-only lines (intros, turnarounds) don't need an empty lyric row */
+.chart__line--chords .chart__lyric {
+  display: none;
+}
+
+.chart__gap {
+  block-size: 1lh;
+}
+
+.chart .chart__label {
+  margin-block: var(--space-sm) var(--space-xxs);
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-xl);
+  letter-spacing: var(--letter-spacing-lg);
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.chart__block {
+  margin-block: var(--space-sm);
+}
+
+.chart__block--chorus {
+  padding-inline-start: var(--space-sm);
+  border-inline-start: var(--border-width-lg) solid var(--color-accent);
+}
+
+.chart .chart__tab {
+  margin-block-start: 0;
+  font-family: var(--font-family-code);
+  line-height: var(--line-height-sm);
+}
+
+/* print just the chart: no site chrome, plain black ink */
+@media print {
+  body:has(.chart) {
+    padding-block-start: 0;
+
+    .site-header,
+    .drawer,
+    .drawer-backdrop,
+    .site-footer,
+    .chart__back {
+      display: none;
+    }
+  }
+
+  .chart,
+  .chart__chord,
+  .chart__title {
+    color: black;
+  }
+
+  .chart__block,
+  .chart__tab {
+    break-inside: avoid;
+  }
+}

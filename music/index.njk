@@ -1,0 +1,33 @@
+---
+layout: default
+title: Music
+description: Chord charts and tabs from my songbook.
+permalink: /music/
+---
+
+<section class="section">
+  <div class="section__inner">
+    <p class="section__eyebrow">Music</p>
+    <h1 class="section__title">Songbook</h1>
+    <p class="section__lead">Chord charts and tabs from my collection.</p>
+
+    {% if collections.songs.length %}
+    <ul class="song-list unlisted">
+      {% for song in collections.songs %}
+      <li>
+        <a class="tile song-list__item" href="{{ song.url }}">
+          <span class="tile__title">{{ song.data.title }}</span>
+          <span class="tile__body">
+            {%- if song.data.artist %}{{ song.data.artist }}{% endif -%}
+            {%- if song.data.artist and song.data.key %} &middot; {% endif -%}
+            {%- if song.data.key %}Key of {{ song.data.key }}{% endif -%}
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="mt-lg text-muted">No charts yet.</p>
+    {% endif %}
+  </div>
+</section>

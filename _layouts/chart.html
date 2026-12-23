@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<div class="py-xl px-md">
+  <div class="line-length-xl mx-auto">
+    <article class="chart">
+      <header class="chart__header">
+        <p class="chart__back"><a href="/music/">&larr; All songs</a></p>
+        <h1 class="chart__title">{{ title }}</h1>
+        {% if artist or subtitle %}
+        <p class="chart__artist">{{ artist or subtitle }}</p>
+        {% endif %}
+        {% if key or capo or tempo or time or tuning %}
+        <dl class="chart__meta">
+          {% if key %}<div><dt>Key</dt><dd>{{ key }}</dd></div>{% endif %}
+          {% if capo %}<div><dt>Capo</dt><dd>{{ capo }}</dd></div>{% endif %}
+          {% if tuning %}<div><dt>Tuning</dt><dd>{{ tuning }}</dd></div>{% endif %}
+          {% if tempo %}<div><dt>Tempo</dt><dd>{{ tempo }} bpm</dd></div>{% endif %}
+          {% if time %}<div><dt>Time</dt><dd>{{ time }}</dd></div>{% endif %}
+        </dl>
+        {% endif %}
+      </header>
+      <div class="chart__body">
+        {{ content | safe }}
+      </div>
+    </article>
+  </div>
+</div>
