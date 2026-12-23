@@ -65,40 +65,35 @@ chart: /music song list and chord chart pages
   dd { margin: 0; }
 }
 
-/* chart body: monospace so plain "chords over lyrics" text lines up */
+/* chart body: monospace so every chord sits over its syllable. Lines never
+   wrap (wrapping would split a chord line from its lyrics), so on a phone the
+   type shrinks to fit a typical line and anything longer scrolls sideways
+   inside the chart rather than widening the page. */
 .chart__body {
   margin-block-start: var(--space-lg);
   padding-block-start: var(--space-md);
   border-block-start: var(--border-width-sm) solid var(--color-border);
   font-family: var(--font-family-code);
-  font-size: var(--font-size-sm);
+  font-size: clamp(0.7rem, 3.1vw, var(--font-size-sm));
   line-height: var(--line-height-md);
   overflow-x: auto;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
 }
 
-/* each lyric line wraps between chord/lyric pairs, never inside one */
-.chart__line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+/* one line of the chart: a chord line or a lyric line */
+.chart__row {
   white-space: pre;
 }
 
-.chart__pair {
-  display: inline-flex;
-  flex-direction: column;
-}
-
-.chart__chord {
-  min-block-size: 1lh;
-  padding-inline-end: 0.5ch;
+.chart__row--chords {
   font-weight: var(--font-weight-xl);
   color: var(--color-accent);
 }
 
-/* chord-only lines (intros, turnarounds) don't need an empty lyric row */
-.chart__line--chords .chart__lyric {
-  display: none;
+/* a little air before each chord line so chord/lyric pairs read as units */
+.chart__row--lyrics + .chart__row--chords {
+  margin-block-start: 0.35lh;
 }
 
 .chart__gap {
@@ -126,8 +121,11 @@ chart: /music song list and chord chart pages
 
 .chart .chart__tab {
   margin-block-start: 0;
+  padding: var(--space-sm);
   font-family: var(--font-family-code);
+  font-size: inherit;
   line-height: var(--line-height-sm);
+  overflow-x: auto;
 }
 
 /* print just the chart: no site chrome, plain black ink */
@@ -145,9 +143,14 @@ chart: /music song list and chord chart pages
   }
 
   .chart,
-  .chart__chord,
+  .chart__row--chords,
   .chart__title {
     color: black;
+  }
+
+  .chart__body {
+    font-size: 11pt;
+    overflow: visible;
   }
 
   .chart__block,

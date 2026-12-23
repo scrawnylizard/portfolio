@@ -16,8 +16,11 @@ Supports the common subset of the ChordPro format (https://www.chordpro.org):
   {start_of_grid}   / {sog}   chord grid, shown exactly as typed, {eog} ends it
   {comment: Intro} / {c: …}   a section label or note
 
-Lines without any [chords] are kept exactly as typed (in a monospace face), so
-a plain "chords over lyrics" text chart also works without converting it.
+Every line with [chords] is drawn as a chord line above its lyric line, in a
+monospace face so the chords stay over the right syllable. Lines without any
+[chords] are kept exactly as typed, so a plain "chords over lyrics" text chart
+also works without converting it; lines made only of chord names are
+coloured as chord lines.
 Lines starting with # are ChordPro comments and are not shown. Any other
 {directive} is ignored.
 ---------------------------------------------------------------------------- */
@@ -73,21 +76,40 @@ function readMeta(text) {
   return meta;
 }
 
-/* one lyric line with [chords] → chord/lyric pairs */
+/* a token that reads as a chord, bar line or repeat mark, used to spot the
+   chord lines in plain "chords over lyrics" text */
+const CHORD_TOKEN =
+  /^(\(?[A-G][#b]?(m|maj|min|dim|aug|sus|add|M)?\d*(sus\d*|add\d*|[#b]\d+|\+|°|ø)*(\/[A-G][#b]?)?\)?|\||\|\||-|\/|N\.?C\.?|[x×]\d+|\(?\d+x\)?)$/;
+
+function isChordText(line) {
+  const tokens = line.trim().split(/\s+/);
+  return tokens.length > 0 && tokens[0] !== "" && tokens.every((t) => CHORD_TOKEN.test(t));
+}
+
+const row = (cls, text) => `<div class="chart__row chart__row--${cls}">${escapeHtml(text)}</div>`;
+
+/* one ChordPro line with inline [chords] → a chord line above a lyric line,
+   with each chord placed over the character it was written in front of */
 function renderChordLine(line) {
   const parts = line.split(/\[([^\]]*)\]/);
   // parts: [lyric, chord, lyric, chord, lyric, ...]
-  let html = "";
-  if (parts[0] !== "") {
-    html += `<span class="chart__pair"><span class="chart__chord"></span><span class="chart__lyric">${escapeHtml(parts[0])}</span></span>`;
-  }
+  let chords = "";
+  let lyrics = parts[0];
   for (let i = 1; i < parts.length; i += 2) {
     const chord = parts[i];
-    const lyric = parts[i + 1] ?? "";
-    html += `<span class="chart__pair"><span class="chart__chord">${escapeHtml(chord)}</span><span class="chart__lyric">${escapeHtml(lyric) || "&nbsp;"}</span></span>`;
+    const text = parts[i + 1] ?? "";
+    // keep one space between chords that would otherwise touch, padding the
+    // lyric line to match so the next chord still sits over its syllable
+    const gap = chords.length > 0 ? 1 : 0;
+    if (lyrics.length < chords.length + gap) {
+      lyrics = lyrics.padEnd(chords.length + gap, " ");
+    }
+    chords = chords.padEnd(lyrics.length, " ") + chord;
+    lyrics += text;
   }
-  const chordsOnly = parts.every((p, i) => i % 2 === 1 || p.trim() === "");
-  return `<div class="chart__line${chordsOnly ? " chart__line--chords" : ""}">${html}</div>`;
+  const out = [row("chords", chords.replace(/\s+$/, ""))];
+  if (lyrics.trim() !== "") out.push(row("lyrics", lyrics.replace(/\s+$/, "")));
+  return out.join("\n");
 }
 
 function render(text) {
@@ -142,7 +164,7 @@ function render(text) {
     } else if (line.includes("[")) {
       out.push(renderChordLine(line));
     } else {
-      out.push(`<div class="chart__line chart__line--plain">${escapeHtml(line)}</div>`);
+      out.push(row(isChordText(line) ? "chords" : "lyrics", line));
     }
   }
   closeBlock();

@@ -19,7 +19,8 @@ Personal site built with Eleventy. `npm start` serves it locally; `npm run build
    `title` and `artist` show on the song list; `key`, `capo`, `tuning`,
    `tempo` and `time` show at the top of the chart.
 3. Write the chart with chords in square brackets right before the syllable
-   they land on: `[G]Words go [C]here`.
+   they land on: `[G]Words go [C]here`. On the site each of those lines is
+   shown as a chord line above a lyric line.
 4. Optional sections:
    - `{start_of_chorus}` … `{end_of_chorus}` (or `{soc}` … `{eoc}`), and the same
      for `verse` and `bridge`. Add a label with `{start_of_verse: Verse 2}`.
