@@ -25,6 +25,24 @@
   <link rel="alternate" type="application/rss+xml" title="gregorymdunaway.com" href="https://gregorymdunaway.com/feed.xml">
 
   <script type="module" src="/assets/js/app.js"></script>
+
+  
+  <!-- songbook: installable on the Home Screen and readable offline -->
+  <link rel="manifest" href="/music/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Songbook">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f0e6d2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e2a3c" media="(prefers-color-scheme: dark)">
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/music/sw.js", { scope: "/music/" }).catch(function () {});
+      });
+    }
+  </script>
+  
 </head>
 
 
@@ -92,9 +110,9 @@
     <ul class="song-list unlisted">
       
       <li>
-        <a class="tile song-list__item" href="/music/example-song/">
-          <span class="tile__title">Example Song (placeholder)</span>
-          <span class="tile__body">Replace me &middot; Key of G</span>
+        <a class="tile song-list__item" href="/music/i-love-you-and-buddha-too/">
+          <span class="tile__title">I Love You and Buddha Too</span>
+          <span class="tile__body">Jack Johnson &middot; Key of C</span>
         </a>
       </li>
       

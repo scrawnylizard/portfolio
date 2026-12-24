@@ -6,17 +6,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Example Song (placeholder) | gregorymdunaway.com</title>
+  <title>I Love You and Buddha Too | gregorymdunaway.com</title>
   <meta name="description" content="A portfolio of my works and interests.">
-  <link rel="canonical" href="https://gregorymdunaway.com/music/example-song/">
+  <link rel="canonical" href="https://gregorymdunaway.com/music/i-love-you-and-buddha-too/">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
 
-  <meta property="og:title" content="Example Song (placeholder)">
+  <meta property="og:title" content="I Love You and Buddha Too">
   <meta property="og:description" content="A portfolio of my works and interests.">
-  <meta property="og:url" content="https://gregorymdunaway.com/music/example-song/">
+  <meta property="og:url" content="https://gregorymdunaway.com/music/i-love-you-and-buddha-too/">
   <meta property="og:type" content="website">
 
   <link rel="preload" href="/assets/fonts/montserrat-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,6 +25,24 @@
   <link rel="alternate" type="application/rss+xml" title="gregorymdunaway.com" href="https://gregorymdunaway.com/feed.xml">
 
   <script type="module" src="/assets/js/app.js"></script>
+
+  
+  <!-- songbook: installable on the Home Screen and readable offline -->
+  <link rel="manifest" href="/music/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Songbook">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f0e6d2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e2a3c" media="(prefers-color-scheme: dark)">
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/music/sw.js", { scope: "/music/" }).catch(function () {});
+      });
+    }
+  </script>
+  
 </head>
 
 
@@ -86,53 +104,35 @@
     <article class="chart">
       <header class="chart__header">
         <p class="chart__back"><a href="/music/">&larr; All songs</a></p>
-        <h1 class="chart__title">Example Song (placeholder)</h1>
+        <h1 class="chart__title">I Love You and Buddha Too</h1>
         
-        <p class="chart__artist">Replace me</p>
+        <p class="chart__artist">Jack Johnson</p>
         
         
         <dl class="chart__meta">
-          <div><dt>Key</dt><dd>G</dd></div>
-          <div><dt>Capo</dt><dd>2</dd></div>
+          <div><dt>Key</dt><dd>C</dd></div>
+          <div><dt>Capo</dt><dd>None</dd></div>
+          <div><dt>Tuning</dt><dd>Standard</dd></div>
           
-          <div><dt>Tempo</dt><dd>96 bpm</dd></div>
           
         </dl>
         
       </header>
       <div class="chart__body">
-        <p class="chart__label">Intro</p>
-<div class="chart__row chart__row--chords">G C G D</div>
+        <p class="chart__label">Jack Johnson's version, with no capo or retuning</p>
 <div class="chart__gap"></div>
 <div class="chart__block chart__block--verse">
-<p class="chart__label">Verse 1</p>
-<div class="chart__row chart__row--chords">G              C              G</div>
-<div class="chart__row chart__row--lyrics">This is a placeholder line of words</div>
-<div class="chart__row chart__row--chords">Em           C                  D</div>
-<div class="chart__row chart__row--lyrics">Put your own chart here, then delete this one</div>
+<p class="chart__label">Whole song</p>
+<div class="chart__row chart__row--chords">C F C F</div>
 </div>
 <div class="chart__gap"></div>
-<div class="chart__block chart__block--chorus">
-<p class="chart__label">Chorus</p>
-<div class="chart__row chart__row--chords">C           G                   D</div>
-<div class="chart__row chart__row--lyrics">Chords sit above the words they land on</div>
-<div class="chart__row chart__row--chords">C             G               D</div>
-<div class="chart__row chart__row--lyrics">Write them in square brackets inline</div>
-</div>
+<p class="chart__label">C and F alternate the whole way through, about two lines of words on each chord</p>
 <div class="chart__gap"></div>
-<div class="chart__block chart__block--tab">
-<p class="chart__label">Riff</p>
-<pre class="chart__tab">e|-----------------|
-B|-----------------|
-G|-----0-----------|
-D|---2---2---0-----|
-A|-3-------3---2---|
-E|-----------------|</pre>
+<div class="chart__block chart__block--grid">
+<p class="chart__label">Chord shapes</p>
+<pre class="chart__tab">C   x32010
+F   133211   (easier: xx3211)</pre>
 </div>
-<div class="chart__gap"></div>
-<p class="chart__label">Plain chords over lyrics also work as typed</p>
-<div class="chart__row chart__row--chords">G        C        D</div>
-<div class="chart__row chart__row--lyrics">Lines without brackets keep their spacing</div>
       </div>
     </article>
   </div>
