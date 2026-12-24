@@ -15,6 +15,7 @@ Supports the common subset of the ChordPro format (https://www.chordpro.org):
   {start_of_tab}    / {sot}   tab block, shown exactly as typed, {eot} ends it
   {start_of_grid}   / {sog}   chord grid, shown exactly as typed, {eog} ends it
   {comment: Intro} / {c: …}   a section label or note
+  {chorus}                    a "Chorus" marker where the chorus repeats
 
 Every line with [chords] is drawn as a chord line above its lyric line, in a
 monospace face so the chords stay over the right syllable. Lines without any
@@ -150,6 +151,9 @@ function render(text) {
         if (label) out.push(`<p class="chart__label">${escapeHtml(label)}</p>`);
       } else if (BLOCK_ENDS.has(name)) {
         closeBlock();
+      } else if (name === "chorus") {
+        // {chorus} on its own means "play the chorus again here"
+        out.push(`<p class="chart__label chart__label--repeat">${escapeHtml(value || "Chorus")}</p>`);
       } else if (COMMENTS.has(name)) {
         out.push(`<p class="chart__label">${escapeHtml(value)}</p>`);
       }
