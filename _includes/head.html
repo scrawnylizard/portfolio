@@ -22,4 +22,22 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed.xml">
 
   <script type="module" src="/assets/js/app.js"></script>
+
+  {% if page.url and page.url.startsWith("/music/") %}
+  <!-- songbook: installable on the Home Screen and readable offline -->
+  <link rel="manifest" href="/music/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Songbook">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f0e6d2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e2a3c" media="(prefers-color-scheme: dark)">
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/music/sw.js", { scope: "/music/" }).catch(function () {});
+      });
+    }
+  </script>
+  {% endif %}
 </head>

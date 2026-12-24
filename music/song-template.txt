@@ -1,0 +1,35 @@
+# Copy this file into music/songs/, rename it to your-song-name.cho, and
+# replace everything below. The words here are made up. Lines starting
+# with # are notes to yourself and don't show on the site.
+{title: Song Title}
+{artist: Artist Name}
+{key: G}
+{capo: None}
+
+{comment: Intro}
+[G] [C] [G] [D]
+
+{start_of_verse: Verse 1}
+[G]Put each chord in [C]square brackets
+Right [G]before the syllable it [D]lands on
+{end_of_verse}
+
+{start_of_chorus}
+[C]This part gets a [G]line down the side
+[C]So it's easy to [D]find again
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+[G]Second verse goes [C]here
+{end_of_verse}
+
+{chorus}
+
+{start_of_tab: Riff}
+e|-----------------|
+B|-----------------|
+G|-----0-----------|
+D|---2---2---0-----|
+A|-3-------3---2---|
+E|-----------------|
+{end_of_tab}
