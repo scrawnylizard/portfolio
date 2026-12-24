@@ -32,4 +32,4 @@ Personal site built with Eleventy. `npm start` serves it locally; `npm run build
    `.cho` and add a `{title: …}` line.
 
 Most songbook apps (OnSong, SongbookPro, ChordPro) can export `.cho` files.
-Delete `music/songs/example-song.cho` once your own charts are in.
+`music/songs/i-love-you-and-buddha-too.cho` is a short working example.
