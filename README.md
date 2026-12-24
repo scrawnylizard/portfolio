@@ -38,3 +38,13 @@ rename it `your-song-name.cho`, and fill it in.
 Most songbook apps (OnSong, SongbookPro, ChordPro) can export `.cho` files.
 `music/songs/i-love-you-and-buddha-too.cho` is a short working example.
 `npm test` checks the ChordPro reader in `_lib/chordpro.js`.
+
+## Offline songbook
+
+Every page under `/music/` links `music/manifest.webmanifest` and registers
+the service worker built from `music/sw.njk`. On iPhone, open
+gregorymdunaway.com/music in Safari, tap Share, then Add to Home Screen, and
+open it once from the Home Screen icon while online: every song is saved then.
+Pages are fetched fresh whenever there's a connection, and the saved copies
+are used with no signal. Each build changes the cache version
+(`_data/build.js`), so new or edited songs are saved on the next online visit.
