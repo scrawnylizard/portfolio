@@ -1054,34 +1054,26 @@
   .chart__body {
     border-block-start: var(--border-width-sm) solid var(--color-border);
     font-family: var(--font-family-code);
-    font-size: var(--font-size-sm);
+    font-size: clamp(.7rem, 3.1vw, var(--font-size-sm));
     line-height: var(--line-height-md);
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
     margin-block-start: var(--space-lg);
     padding-block-start: var(--space-md);
     overflow-x: auto;
   }
 
-  .chart__line {
+  .chart__row {
     white-space: pre;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    display: flex;
   }
 
-  .chart__pair {
-    flex-direction: column;
-    display: inline-flex;
-  }
-
-  .chart__chord {
-    min-block-size: 1lh;
+  .chart__row--chords {
     font-weight: var(--font-weight-xl);
     color: var(--color-accent);
-    padding-inline-end: .5ch;
   }
 
-  .chart__line--chords .chart__lyric {
-    display: none;
+  .chart__row--lyrics + .chart__row--chords {
+    margin-block-start: .35lh;
   }
 
   .chart__gap {
@@ -1108,9 +1100,12 @@
   }
 
   .chart .chart__tab {
+    padding: var(--space-sm);
     font-family: var(--font-family-code);
+    font-size: inherit;
     line-height: var(--line-height-sm);
     margin-block-start: 0;
+    overflow-x: auto;
   }
 
   @media print {
@@ -1122,8 +1117,13 @@
       }
     }
 
-    .chart, .chart__chord, .chart__title {
+    .chart, .chart__row--chords, .chart__title {
       color: #000;
+    }
+
+    .chart__body {
+      font-size: 11pt;
+      overflow: visible;
     }
 
     .chart__block, .chart__tab {
