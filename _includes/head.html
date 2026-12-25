@@ -7,9 +7,15 @@
   <meta name="description" content="{{ description or site.description }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
+  {% if page.url and page.url.startsWith("/music/") %}
+  <!-- songbook pages use a musical note icon (tab, Home Screen) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/music-favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/music-icon-180.png">
+  {% else %}
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+  {% endif %}
 
   <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}">
   <meta property="og:description" content="{{ description or site.description }}">
