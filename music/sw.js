@@ -6,7 +6,7 @@
 // is only used when the network fails. Each site build gives this file a new
 // version, so the next online visit saves any new or changed songs.
 
-const VERSION = "my1dtwcz";
+const VERSION = "my37uacf";
 const CACHE = `songbook-${VERSION}`;
 
 const PRECACHE = [
@@ -19,9 +19,9 @@ const PRECACHE = [
   "/assets/fonts/permanent-marker-normal-latin.woff2",
   "/assets/img/texture-grain.svg",
   "/assets/img/texture-mottle.svg",
-  "/assets/img/favicon-32.png",
-  "/assets/img/favicon-180.png",
-  "/favicon.ico",
+  "/assets/img/music-favicon-32.png",
+  "/assets/img/music-icon-180.png",
+  "/assets/img/music-icon-192.png",
 ];
 
 self.addEventListener("install", (event) => {
